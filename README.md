@@ -1,3 +1,5 @@
+![ci](https://github.com/DevMSri/hdl-warmup/actions/workflows/ci.yml/badge.svg)
+
 # FPGA Development: Colorlight i9 v7.3
 
 FPGA hardware development on the Lattice ECP5 (LFE5U-25F) of the Colorlight i9 v7.3 board.
