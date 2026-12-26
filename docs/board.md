@@ -4,13 +4,14 @@
 
 | Item | Value |
 |---|---|
-| Board | Colorlight i9 v7.3 with extension board |
+| Board | Colorlight i9 v7.3 with extension board (same extension board as v7.2) |
 | FPGA | Lattice ECP5 LFE5U-25F (LFE5U-25F-6BG256C) |
 | FPGA IDCODE | `0x41111043` |
 | Package | CABGA256 |
 | Speed grade | 6 |
 | Clock | 25 MHz, ball P6 |
 | User LED | ball P11 (shared with SODIMM pin 41) |
+| I/O voltage | 3.3 V on all banks (seller, 21 Dec 2026) |
 | Debugger | MuseLab DAPLink, CMSIS-DAP v1 |
 
 nextpnr flags: `--25k --package CABGA256 --speed 6`
@@ -19,19 +20,43 @@ nextpnr flags: `--25k --package CABGA256 --speed 6`
 
 Pin file: `constraints/colorlight_i9_v73.lpf`
 
+All banks run at 3.3 V, so every pin uses `LVCMOS33`. The seller's blink example sets the LED to `LVCMOS25`; the seller has since confirmed 3.3 V, and the LED was changed to `LVCMOS33` on 25 Dec 2026.
+
 ### Confirmed on hardware
 
 | Signal | Ball | I/O standard | Function | Verification | Date |
 |---|---|---|---|---|---|
 | `clk` | P6 | LVCMOS33 | 25 MHz oscillator | Seller's blink and own LED counter | 22 Dec 2026 |
-| `led` | P11 | LVCMOS25 | User LED | Seller's blink and own LED counter | 22 Dec 2026 |
+| `led` | P11 | LVCMOS33 | User LED | Seller's blink and own LED counter (tested with LVCMOS25; retest with LVCMOS33 pending) | 22 Dec 2026 |
 | `uart_rx` | G12 | LVCMOS33 | FPGA receive (SODIMM pin 86) | Input-only UART probe | 22 Dec 2026 |
 
 ### Inferred, not yet tested
 
 | Signal | Ball | I/O standard | Function | Basis |
 |---|---|---|---|---|
-| `uart_tx` | F15 | LVCMOS33 | FPGA transmit (SODIMM pin 84) | Paired DAPLink wiring; G12 confirmed as receive |
+| `uart_tx` | F15 | LVCMOS33 | FPGA transmit (SODIMM pin 84) | Same extension board as v7.2 (seller); G12 confirmed as receive |
+
+### Do not use
+
+| Ball or pin | Reason |
+|---|---|
+| R3, SODIMM pins 64 and 150 | The seller's SODIMM table lists R3 on both pins; the seller is rechecking the table |
+
+## Seller answers
+
+From JohnnyWu (Muse Lab), by email, 21 Dec 2026:
+
+| Question | Answer |
+|---|---|
+| Does the extension board's DAPLink program the v7.3? | Yes. Programming is the same as v7.2; both use the same extension board. Matches the IDCODE test on 22 Dec 2026 |
+| Is the DAPLink serial port on F15 (TX) and G12 (RX)? | Not answered directly; covered by "same extension board". G12 confirmed on hardware |
+| When will the Ethernet PHY pins be published? | Ethernet and SDRAM pin mapping expected within 2 weeks (by about 4 Jan 2027) |
+| Do the PHYs add the RGMII clock delays? | Not answered |
+| Which SODIMM pin is R3 on? | The seller will recheck the SODIMM pinout and publish a final version |
+| What voltage does each bank use? | All I/O runs at 3.3 V |
+| Is a v7.3 schematic available? | Not answered |
+
+Seller's v7.3 files: [colorlight_i9_v7.3.md](https://github.com/wuxx/Colorlight-FPGA-Projects/blob/master/colorlight_i9_v7.3.md) and [i9_v7.3/blink](https://github.com/wuxx/Colorlight-FPGA-Projects/tree/master/src/i9_v7.3/blink).
 
 ## Programming
 
@@ -54,15 +79,7 @@ If the first flash write fails because the flash is protected, run `openFPGALoad
 - Host: Windows 11
 - Build environment: Ubuntu 26.04 on WSL2
 - Programming environment: Windows PowerShell
-
-### Windows (programming)
-
-| Tool | Version |
-|---|---|
-| Yosys | 0.72+51 (git `8721d6128`) |
-| nextpnr-ecp5 | 0.11.1-224-ga3fdf752 |
-| openFPGALoader | 1.2.0 |
-| OSS CAD Suite release date | 22 Dec 2026 (`20261222`) |
+- OSS CAD Suite release: 20261222 (22 Dec 2026), on both Ubuntu and Windows
 
 ### Ubuntu (build)
 
@@ -71,7 +88,12 @@ If the first flash write fails because the flash is protected, run `openFPGALoad
 | Yosys | 0.72+51 (git `8721d6128`) |
 | nextpnr-ecp5 | 0.11.1-223-gec257878 |
 | Verilator | 5.055 devel (`v5.054-681-gd0b4a4a45`, modified) |
-| OSS CAD Suite release date | 22 Dec 2026 (`20261222`) |
+
+### Windows (programming)
+
+| Tool | Version |
+|---|---|
+| openFPGALoader | 1.2.0 |
 
 ## Test log
 
@@ -88,6 +110,9 @@ The UART probe is an input-only design and drives no UART pin.
 
 ## Open items
 
+- Retest the LED counter with the LED set to `LVCMOS33` and add the result to the test log.
 - Test `uart_tx` (F15) with a UART echo or transmit design.
-- Ethernet PHY, SDRAM, SPI flash and JTAG pad pins are not yet published by the seller.
-- Do not use ball R3: the seller's SODIMM table lists it on two pins (64 and 150).
+- Check the seller's repository around 4 to 8 Jan 2027 for the Ethernet PHY and SDRAM pins. Add MDC, MDIO and RESET to the pin file as "from seller, not yet tested".
+- Ask again whether the PHYs add the RGMII clock delays when the Ethernet pins are published.
+- Wait for the seller's final SODIMM table before using R3.
+- SPI flash and JTAG pad pins are not published; neither is needed while the DAPLink programs the board.
