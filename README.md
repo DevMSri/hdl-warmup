@@ -58,7 +58,7 @@ Timing figures are estimates from the `nextpnr-ecp5` report (version 0.11.1-223-
 - [x] UART receive pin (G12) confirmed with an input-only probe
 - [x] SPI flash programmed and verified
 - [x] Board booted from flash after power cycling
-- [ ] UART transmit pin (F15), with the UART echo design
+- [x] UART transmit pin (F15), with the UART transmit test
 
 See [docs/board.md](docs/board.md) for hardware details, the pin verification record and the seller's answers.
 

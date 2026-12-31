@@ -27,14 +27,9 @@ All banks run at 3.3 V, so every pin uses `LVCMOS33`. The seller's blink example
 | Signal | Ball | I/O standard | Function | Verification | Date |
 |---|---|---|---|---|---|
 | `clk` | P6 | LVCMOS33 | 25 MHz oscillator | Seller's blink and own LED counter | 22 Dec 2026 |
-| `led` | P11 | LVCMOS33 | User LED | Seller's blink and own LED counter (tested with LVCMOS25; retest with LVCMOS33 pending) | 22 Dec 2026 |
+| `led` | P11 | LVCMOS33 | User LED | Seller's blink and own LED counter; retested with LVCMOS33 | 31 Dec 2026 |
 | `uart_rx` | G12 | LVCMOS33 | FPGA receive (SODIMM pin 86) | Input-only UART probe | 22 Dec 2026 |
-
-### Inferred, not yet tested
-
-| Signal | Ball | I/O standard | Function | Basis |
-|---|---|---|---|---|
-| `uart_tx` | F15 | LVCMOS33 | FPGA transmit (SODIMM pin 84) | Same extension board as v7.2 (seller); G12 confirmed as receive |
+| `uart_tx` | F15 | LVCMOS33 | FPGA transmit (SODIMM pin 84) | UART transmit test (PuTTY, 115200 baud) | 31 Dec 2026 |
 
 ### Do not use
 
@@ -49,7 +44,7 @@ From JohnnyWu (Muse Lab), by email, 21 Dec 2026:
 | Question | Answer |
 |---|---|
 | Does the extension board's DAPLink program the v7.3? | Yes. Programming is the same as v7.2; both use the same extension board. Matches the IDCODE test on 22 Dec 2026 |
-| Is the DAPLink serial port on F15 (TX) and G12 (RX)? | Not answered directly; covered by "same extension board". G12 confirmed on hardware |
+| Is the DAPLink serial port on F15 (TX) and G12 (RX)? | Not answered directly; covered by "same extension board". G12 confirmed on hardware; F15 confirmed on 31 Dec 2026 |
 | When will the Ethernet PHY pins be published? | Ethernet and SDRAM pin mapping expected within 2 weeks (by about 4 Jan 2027) |
 | Do the PHYs add the RGMII clock delays? | Not answered |
 | Which SODIMM pin is R3 on? | The seller will recheck the SODIMM pinout and publish a final version |
@@ -105,13 +100,13 @@ If the first flash write fails because the flash is protected, run `openFPGALoad
 | 22 Dec 2026 | UART input-only probe (PuTTY, 115200 baud) | PASS |
 | 22 Dec 2026 | SPI flash programming and `--verify` | PASS |
 | 22 Dec 2026 | Flash boot after power cycle | PASS |
+| 31 Dec 2026 | LED counter retest with LVCMOS33 | PASS |
+| 31 Dec 2026 | UART transmit test on F15 (PuTTY, 115200 baud) | PASS |
 
 The UART probe is an input-only design and drives no UART pin.
 
 ## Open items
 
-- Retest the LED counter with the LED set to `LVCMOS33` and add the result to the test log.
-- Test `uart_tx` (F15) with a UART echo or transmit design.
 - Check the seller's repository around 4 to 8 Jan 2027 for the Ethernet PHY and SDRAM pins. Add MDC, MDIO and RESET to the pin file as "from seller, not yet tested".
 - Ask again whether the PHYs add the RGMII clock delays when the Ethernet pins are published.
 - Wait for the seller's final SODIMM table before using R3.
