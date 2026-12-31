@@ -1,7 +1,7 @@
 [project]
 name = "hdl-warmup"
 version = "0.1.0"
-description = "Add your description here"
+description = "FPGA warm-up designs for the Colorlight i9 v7.3 (Lattice ECP5)."
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [

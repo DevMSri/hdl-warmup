@@ -8,5 +8,10 @@ jobs:
       - uses: YosysHQ/setup-oss-cad-suite@v3
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: astral-sh/setup-uv@v6
       - run: make lint
+      - run: make lint TOP=uart_tx_test
+      - run: make test
       - run: make build
+      - run: make build TOP=uart_probe
+      - run: make build TOP=uart_tx_test

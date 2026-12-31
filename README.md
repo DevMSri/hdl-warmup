@@ -74,6 +74,7 @@ The build runs in Ubuntu 26.04 under WSL2 with OSS CAD Suite 20261222. USB progr
 
 ```bash
 make lint                  # Verilator lint with -Wall
+make test                  # cocotb simulation (needs uv and Icarus Verilog)
 make build                 # synthesise, place and route, generate bitstream
 make prog                  # load into FPGA SRAM (lost at power-off)
 

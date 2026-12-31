@@ -3,7 +3,7 @@ IOBUF PORT "clk" IO_TYPE=LVCMOS33;
 FREQUENCY PORT "clk" 25 MHZ;
 
 LOCATE COMP "led" SITE "P11";
-IOBUF PORT "led" IO_TYPE=LVCMOS25;           # as in the seller's v7.3 blink
+IOBUF PORT "led" IO_TYPE=LVCMOS33;
 
 # DAPLink serial port. Derived from SODIMM pins 84 and 86; confirm with step 6.
 LOCATE COMP "uart_rx" SITE "G12";

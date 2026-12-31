@@ -16,13 +16,20 @@ build/$(TOP).bit: build/$(TOP).config
 
 build: build/$(TOP).bit
 
+# Your Windows temporary folder, as seen from WSL
+WIN_TEMP ?= /mnt/c/Users/devan/AppData/Local/Temp
+WIN_BIT   = $(WIN_TEMP)/hdl-warmup-$(TOP).bit
+
 # Programs the board from Windows, because Windows owns the USB debugger
 # Copy bitstream into Windows TEMP, then program from Windows
 prog: build/$(TOP).bit
-	cp $< /mnt/c/Users/devan/AppData/Local/Temp/hdl-warmup-$(TOP).bit
-	powershell.exe -NoProfile -Command "& { . 'C:\tools\oss-cad-suite\environment.ps1'; openFPGALoader -c cmsisdap 'C:\Users\devan\AppData\Local\Temp\hdl-warmup-$(TOP).bit'; exit $$LASTEXITCODE }"
+	cp $< $(WIN_BIT)
+	powershell.exe -NoProfile -Command "& { . 'C:\tools\oss-cad-suite\environment.ps1'; openFPGALoader -c cmsisdap '$$(wslpath -w $(WIN_BIT))'; exit $$LASTEXITCODE }"
 
 lint:
 	verilator --lint-only -Wall -Wno-PROCASSINIT $(RTL) --top-module $(TOP)
 
-.PHONY: build prog lint
+test:
+	uv run pytest -q tb
+
+.PHONY: build prog lint test
