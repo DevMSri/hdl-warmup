@@ -4,7 +4,7 @@
 
 FPGA hardware development on the Lattice ECP5 (LFE5U-25F) of the Colorlight i9 v7.3 board.
 
-The repository currently holds a clock-driven LED counter and an input-only UART pin verification design. Together they establish the build, programming and hardware verification workflow for later projects.
+The repository currently holds a clock-driven LED counter, an input-only UART pin verification design and a UART transmit test with a cocotb simulation. Together they establish the build, programming and hardware verification workflow for later projects.
 
 ## Specification
 
@@ -92,7 +92,7 @@ make prog TOP=uart_probe   # load the UART probe
 rtl/          Verilog designs
 constraints/  FPGA pin constraints
 docs/         Hardware and verification documentation
-tb/           Simulation testbenches (planned)
+tb/           Simulation testbenches
 formal/       Formal verification (planned)
 scripts/      Host-side scripts (planned)
 build/        Generated outputs (not committed)

@@ -20,7 +20,7 @@ nextpnr flags: `--25k --package CABGA256 --speed 6`
 
 Pin file: `constraints/colorlight_i9_v73.lpf`
 
-All banks run at 3.3 V, so every pin uses `LVCMOS33`. The seller's blink example sets the LED to `LVCMOS25`; the seller has since confirmed 3.3 V, and the LED was changed to `LVCMOS33` on 25 Dec 2026.
+All banks run at 3.3 V, so every pin uses `LVCMOS33`. The seller's blink example set the LED to `LVCMOS33` until 21 Dec 2026; the seller has since confirmed 3.3 V, and the LED was changed to `LVCMOS33` on 31 Dec 2026 (commit ce1facf).
 
 ### Confirmed on hardware
 
